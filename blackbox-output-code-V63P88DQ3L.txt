@@ -1,0 +1,407 @@
+import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { Menu, X, Mail, Phone, MapPin, Scale } from 'lucide-react';
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <nav className="bg-white shadow-lg">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="flex justify-between h-16">
+          <div className="flex items-center">
+            <Scale className="text-teal-600 mr-2" size={28} />
+            <span className="text-xl font-serif font-bold text-teal-800">Maître Hnia Bennane</span>
+          </div>
+          
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center space-x-8">
+            <Link to="/" className="text-gray-700 hover:text-teal-600 transition duration-300">Accueil</Link>
+            <Link to="/about" className="text-gray-700 hover:text-teal-600 transition duration-300">À propos</Link>
+            <Link to="/services" className="text-gray-700 hover:text-teal-600 transition duration-300">Services</Link>
+            <Link to="/contact" className="text-gray-700 hover:text-teal-600 transition duration-300">Contact</Link>
+          </div>
+          
+          {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center">
+            <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700">
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+        
+        {/* Mobile Menu */}
+        {isOpen && (
+          <div className="md:hidden bg-white pb-4">
+            <Link to="/" className="block py-2 text-gray-700 hover:text-teal-600">Accueil</Link>
+            <Link to="/about" className="block py-2 text-gray-700 hover:text-teal-600">À propos</Link>
+            <Link to="/services" className="block py-2 text-gray-700 hover:text-teal-600">Services</Link>
+            <Link to="/contact" className="block py-2 text-gray-700 hover:text-teal-600">Contact</Link>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+};
+
+const HomePage = () => {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-teal-50 to-white">
+      <div className="max-w-6xl mx-auto px-4 py-12">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="md:w-1/2">
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-teal-900 mb-6">
+              Maître Hnia Bennane
+            </h1>
+            <h2 className="text-xl md:text-2xl text-teal-700 mb-6">Avocate au Barreau d'Agadir</h2>
+            <p className="text-gray-700 text-lg mb-8 leading-relaxed">
+              Avocate inscrite au Barreau d'Agadir avec plus de 10 ans d'expérience dans divers domaines du droit, 
+              Maître Hnia Bennane vous offre un accompagnement juridique complet et personnalisé. 
+              Son expertise couvre l'ensemble des affaires juridiques pour garantir la meilleure défense de vos intérêts.
+            </p>
+            <div className="flex space-x-4">
+              <a href="#contact" className="bg-teal-600 text-white px-6 py-3 rounded-lg hover:bg-teal-700 transition duration-300">
+                Prendre rendez-vous
+              </a>
+              <a href="#services" className="border border-teal-600 text-teal-600 px-6 py-3 rounded-lg hover:bg-teal-50 transition duration-300">
+                Nos services
+              </a>
+            </div>
+          </div>
+          <div className="md:w-1/2 mt-8 md:mt-0">
+            <div className="relative">
+              <div className="bg-teal-600 w-80 h-96 rounded-lg absolute -z-10 top-4 right-4"></div>
+              <img 
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3934aa61-4a47-4ca8-9563-68c476c6c0f9.png" 
+                alt="Portrait professionnel de Maître Hnia Bennane, avocate sérieuse et expérimentée portant une tenue professionnelle élégante dans son bureau d'Agadir" 
+                className="w-80 h-96 object-cover rounded-lg shadow-xl"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const AboutPage = () => {
+  return (
+    <div className="min-h-screen bg-white py-12">
+      <div className="max-w-4xl mx-auto px-4">
+        <h1 className="text-3xl md:text-4xl font-serif font-bold text-teal-900 text-center mb-8">À propos</h1>
+        
+        <div className="bg-teal-50 rounded-lg p-8 mb-12">
+          <h2 className="text-2xl font-semibold text-teal-800 mb-4">Biographie professionnelle</h2>
+          <p className="text-gray-700 leading-relaxed mb-6">
+            Maître Hnia Bennane est une avocate passionnée par le droit et dévouée à ses clients. 
+            Diplômée d'un Master en Droit des Affaires, elle exerce au Barreau d'Agadir où elle a développé 
+            une expertise solide dans tous les domaines juridiques grâce à sa riche expérience acquise au fil des années.
+          </p>
+          <p className="text-gray-700 leading-relaxed">
+            Son approche client se distingue par son écoute attentive, sa rigueur juridique 
+            et son engagement à trouver les solutions les plus adaptées à chaque situation. 
+            Elle s'engage à offrir un accompagnement personnalisé et de qualité, en veillant 
+            toujours à défendre au mieux les intérêts de ses clients dans la région d'Agadir et au-delà.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="bg-white border border-gray-200 rounded-lg p-6">
+            <h3 className="text-xl font-semibold text-teal-800 mb-4">Expérience juridique</h3>
+            <ul className="space-y-3 text-gray-700">
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-teal-600 rounded-full mt-2 mr-3"></span>
+                <span>10+ années d'expérience au Barreau d'Agadir</span>
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-teal-600 rounded-full mt-2 mr-3"></span>
+                <span>Spécialisation dans tous les domaines du droit</span>
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-teal-600 rounded-full mt-2 mr-3"></span>
+                <span>Expertise en droit civil, commercial et familial</span>
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-teal-600 rounded-full mt-2 mr-3"></span>
+                <span>Expérience en contentieux et conseil juridique</span>
+              </li>
+              <li className="flex items-start">
+                <span className="w-2 h-2 bg-teal-600 rounded-full mt-2 mr-3"></span>
+                <span>Intervention devant les tribunaux de la région d'Agadir</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-white border border-gray-200 rounded-lg p-6">
+            <h3 className="text-xl font-semibold text-teal-800 mb-4">Expertise régionale</h3>
+            <p className="text-gray-700 mb-4">
+              Forte de son implantation à Agadir, Maître Bennane maîtrise parfaitement 
+              les spécificités juridiques de la région et offre une expertise complète 
+              dans tous les types d'affaires, garantissant une représentation juridique 
+              de qualité supérieure adaptée au contexte local.
+            </p>
+            <div className="bg-teal-100 rounded-lg p-4">
+              <p className="text-teal-800 font-semibold">
+                "Votre succès juridique est ma priorité absolue - Au service de la région d'Agadir"
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ServicesPage = () => {
+  const services = [
+    {
+      title: "Droit Civil",
+      description: "Conseil et représentation en matière de droit des personnes, famille, successions, et responsabilité civile.",
+      icon: "⚖️"
+    },
+    {
+      title: "Droit Commercial",
+      description: "Accompagnement des entreprises, contrats commerciaux, droit de la concurrence et propriété intellectuelle.",
+      icon: "📊"
+    },
+    {
+      title: "Droit Immobilier",
+      description: "Transactions immobilières, baux, copropriété et contentieux immobilier spécifiques à la région d'Agadir.",
+      icon: "🏠"
+    },
+    {
+      title: "Droit Pénal",
+      description: "Défense et représentation devant les juridictions pénales d'Agadir, conseil aux victimes.",
+      icon: "🔒"
+    },
+    {
+      title: "Droit du Travail",
+      description: "Conseils aux employeurs et salariés, contrats de travail, licenciements, et conflits sociaux.",
+      icon: "👥"
+    },
+    {
+      title: "Droit Administratif",
+      description: "Contentieux administratif, droit des marchés publics, et relations avec les administrations locales.",
+      icon: "📋"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white to-teal-50 py-12">
+      <div className="max-w-6xl mx-auto px-4">
+        <h1 className="text-3xl md:text-4xl font-serif font-bold text-teal-900 text-center mb-4">Services Juridiques</h1>
+        <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+          Une expertise complète couvrant tous les domaines du droit pour répondre à l'ensemble de vos besoins juridiques dans la région d'Agadir.
+        </p>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {services.map((service, index) => (
+            <div key={index} className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-300">
+              <div className="text-3xl mb-4">{service.icon}</div>
+              <h3 className="text-xl font-semibold text-teal-800 mb-3">{service.title}</h3>
+              <p className="text-gray-700">{service.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="bg-teal-600 rounded-lg p-8 mt-12 text-center">
+          <h2 className="text-2xl font-semibold text-white mb-4">Besoin de conseils juridiques à Agadir ?</h2>
+          <p className="text-teal-100 mb-6">
+            Quel que soit votre domaine de préoccupation, Maître Bennane met son expertise à votre service 
+            pour une défense optimale de vos intérêts dans la région d'Agadir.
+          </p>
+          <a 
+            href="/contact" 
+            className="bg-white text-teal-600 px-6 py-3 rounded-lg font-semibold hover:bg-teal-50 transition duration-300"
+          >
+            Contactez-nous
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ContactPage = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: ''
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const mailtoLink = `mailto:Hniabennane@gmail.com?subject=Contact depuis le site web&body=Nom: ${formData.name}%0AEmail: ${formData.email}%0ATéléphone: ${formData.phone}%0AMessage: ${formData.message}`;
+    window.location.href = mailtoLink;
+  };
+
+  return (
+    <div className="min-h-screen bg-white py-12">
+      <div className="max-w-4xl mx-auto px-4">
+        <h1 className="text-3xl md:text-4xl font-serif font-bold text-teal-900 text-center mb-8">Contact</h1>
+        
+        <div className="grid md:grid-cols-2 gap-12">
+          <div>
+            <h2 className="text-2xl font-semibold text-teal-800 mb-6">Prendre contact</h2>
+            <p className="text-gray-700 mb-8">
+              N'hésitez pas à nous contacter pour toute question ou prise de rendez-vous à Agadir. 
+              Maître Bennane se fera un plaisir de vous accompagner dans vos démarches juridiques.
+            </p>
+            
+            <div className="space-y-4">
+              <div className="flex items-center">
+                <Mail className="text-teal-600 mr-4" size={24} />
+                <div>
+                  <p className="font-semibold">Email</p>
+                  <p className="text-gray-600">Hniabennane@gmail.com</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center">
+                <Phone className="text-teal-600 mr-4" size={24} />
+                <div>
+                  <p className="font-semibold">Téléphone</p>
+                  <p className="text-gray-600">+212 522 284 86</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center">
+                <MapPin className="text-teal-600 mr-4" size={24} />
+                <div>
+                  <p className="font-semibold">Bureau</p>
+                  <p className="text-gray-600">Barreau d'Agadir - Sur rendez-vous</p>
+                </div>
+              </div>
+
+              <div className="bg-teal-50 rounded-lg p-4 mt-6">
+                <h3 className="font-semibold text-teal-800 mb-2">Zone d'intervention</h3>
+                <p className="text-gray-700 text-sm">Agadir et toute la région Souss-Massa</p>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <form onSubmit={handleSubmit} className="bg-teal-50 rounded-lg p-6">
+              <div className="mb-4">
+                <label className="block text-gray-700 mb-2" htmlFor="name">Nom complet</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  required
+                />
+              </div>
+              
+              <div className="mb-4">
+                <label className="block text-gray-700 mb-2" htmlFor="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  required
+                />
+              </div>
+              
+              <div className="mb-4">
+                <label className="block text-gray-700 mb-2" htmlFor="phone">Numéro de téléphone</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
+              
+              <div className="mb-6">
+                <label className="block text-gray-700 mb-2" htmlFor="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  rows={5}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  required
+                ></textarea>
+              </div>
+              
+              <button
+                type="submit"
+                className="w-full bg-teal-600 text-white py-3 rounded-lg hover:bg-teal-700 transition duration-300"
+              >
+                Envoyer le message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Footer = () => {
+  return (
+    <footer className="bg-teal-900 text-white py-8">
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="flex flex-col md:flex-row justify-between items-center">
+          <div className="mb-4 md:mb-0">
+            <div className="flex items-center">
+              <Scale className="text-teal-300 mr-2" size={24} />
+              <h3 className="text-xl font-serif font-bold">Maître Hnia Bennane</h3>
+            </div>
+            <p className="text-teal-300">Avocate au Barreau d'Agadir</p>
+          </div>
+          
+          <div className="text-center md:text-right">
+            <p className="text-teal-300 mb-2">Contact direct</p>
+            <p className="font-semibold">+212 522 284 86</p>
+            <p className="text-teal-300">Hniabennane@gmail.com</p>
+          </div>
+        </div>
+        
+        <div className="border-t border-teal-700 mt-6 pt-6 text-center">
+          <p className="text-teal-300">
+            © {new Date().getFullYear()} Maître Hnia Bennane - Barreau d'Agadir. Tous droits réservés.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+const App = () => {
+  return (
+    <Router>
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  );
+};
+
+export default App;
